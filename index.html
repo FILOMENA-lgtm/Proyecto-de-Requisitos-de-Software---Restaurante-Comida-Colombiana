@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Ingeniería de Requisitos - Filomena</title>
+    <!-- Tailwind CSS para diseño moderno, fluido y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sena: {
+                            verde: '#39A900',  /* Color corporativo SENA */
+                            oscuro: '#00393F', /* Color secundario SENA */
+                            claro: '#F2F9F0',
+                            acento: '#FF6B00'  /* Color de realce para alertas y retos */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos adicionales para mejorar la accesibilidad y transiciones */
+        .focus-ring:focus {
+            outline: 3px solid #FF6B00;
+            outline-offset: 2px;
+        }
+        .tab-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- CABECERA INSTITUCIONAL (SENA) -->
+    <header class="bg-sena-oscuro text-white py-4 px-6 shadow-md" role="banner">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Logotipo Representativo SENA en SVG -->
+                <svg class="w-12 h-12 fill-current text-sena-verde" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="8"/>
+                    <path d="M50 15 L50 85 M15 50 L85 50" stroke="currentColor" stroke-width="8"/>
+                    <circle cx="50" cy="50" r="15" fill="currentColor"/>
+                </svg>
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-sena-verde block uppercase">SENA - Centro de Automatización Industrial</span>
+                    <h1 class="text-lg md:text-xl font-extrabold tracking-tight">Técnico en Programación de Software</h1>
+                </div>
+            </div>
+            <div class="text-right md:text-right text-xs text-slate-300">
+                <p><strong>Módulo:</strong> Requisitos de Software</p>
+                <p><strong>Caso de Estudio:</strong> Restaurante "Filomena, como en Casa"</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- BARRA DE PROGRESO GLOBAL DE LA GUÍA -->
+    <div class="bg-slate-200 h-2 w-full sticky top-0 z-40" role="progressbar" aria-label="Progreso general de la sesión" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" id="progress-bar-container">
+        <div id="global-progress" class="bg-sena-verde h-full w-1/4 transition-all duration-500 ease-out"></div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-8" role="main">
+
+        <!-- NAVEGACIÓN ENTRE MICROS (Mapeo de Gagné y Microaprendizaje) -->
+        <nav class="mb-8" aria-label="Navegación del Microaprendizaje">
+            <ul class="grid grid-cols-2 md:grid-cols-4 gap-2 bg-white p-2 rounded-xl shadow-sm border border-slate-200">
+                <li>
+                    <button onclick="goToMicro(1)" id="btn-micro1" class="w-full text-left md:text-center py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 bg-sena-oscuro text-white focus-ring">
+                        <span class="w-6 h-6 rounded-full bg-sena-verde text-white flex items-center justify-center text-xs">1</span>
+                        <span>El Reto</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="goToMicro(2)" id="btn-micro2" class="w-full text-left md:text-center py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100 focus-ring">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs">2</span>
+                        <span>Contenido</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="goToMicro(3)" id="btn-micro3" class="w-full text-left md:text-center py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100 focus-ring">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs">3</span>
+                        <span>Aplicación</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="goToMicro(4)" id="btn-micro4" class="w-full text-left md:text-center py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100 focus-ring">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs">4</span>
+                        <span>Evaluación</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- SECCIÓN: MICRO 1 (EL RETO) -->
+        <section id="micro1" class="space-y-6 transition-opacity duration-300">
+            <!-- Gagné 1: Captar la atención -->
+            <div class="bg-gradient-to-r from-sena-oscuro to-slate-800 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10">
+                    <svg class="w-40 h-40" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                </div>
+                <span class="bg-sena-verde text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider inline-block mb-3">Estímulo del Sector Real</span>
+                <h2 class="text-2xl md:text-3xl font-black mb-2">¿Sabías que el 70% de los proyectos de software fracasan por mala definición de requisitos?</h2>
+                <p class="text-slate-300 text-sm md:text-base max-w-3xl leading-relaxed">
+                    No es la base de datos, no es el framework, ni el lenguaje de programación. El verdadero talón de Aquiles ocurre al inicio: traducir los problemas de un cliente real en directrices claras que los desarrolladores puedan programar sin ambigüedades.
+                </p>
+            </div>
+
+            <!-- Gagné 3: Estimular recuerdo de saberes previos -->
+            <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span class="text-sena-verde">💡</span> Conectando con tus Saberes Previos
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Recuerda tu última visita a un restaurante tradicional. El mesero anota en un papelito, la cocina no entiende la letra, los platos se retrasan, se agotan los ingredientes sin previo aviso y, al cobrar, la cuenta manual no cuadra. ¿Te suena familiar? Esto es exactamente lo que vive **\"FILOMENA, como en Casa\"**, un restaurante de comida casera colombiana con 9 empleados que atiende más de 80 pedidos diarios de forma 100% manual.
+                </p>
+
+                <!-- VIDEO EXPERIENCIAL DE COCINA CALDENSE / COLOMBIANA (Apuntando a la ruta local de Videos) -->
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+                    <span class="text-xs font-extrabold text-amber-400 block tracking-wider uppercase">🎥 Video del Sector Real - Experiencia Sensorial</span>
+                    <video class="w-full rounded-lg shadow-inner max-h-[380px] bg-black" controls>
+                        <source src="C:/Users/Aprendiz/Desktop/Repositorio HTML/Videos/videoplayback.mp4" type="video/mp4">
+                        Tu navegador no admite la reproducción de este video local. Por favor, verifica la ruta del archivo.
+                    </video>
+                    <p class="text-[11px] text-slate-400 italic">
+                        Visualiza las técnicas tradicionales, el sancocho en leña, la bandeja paisa y el humo del fogón que caracterizan los retos operativos y de comanda de Filomena.
+                    </p>
+                </div>
+
+                <!-- GRID DE IMÁGENES INTEGRADAS DE PLATOS TÍPICOS (Apuntando a la ruta local de Imágenes) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 flex flex-col items-center justify-center">
+                        <img src="C:/Users/Aprendiz/Desktop/Repositorio HTML/Imagenes/download.jpg" alt="[Deliciosa Bandeja Paisa tradicional colombiana]" class="rounded-lg max-h-40 object-contain shadow-sm hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500';">
+                        <span class="text-xs font-bold text-slate-600 mt-2">Bandeja Paisa Tradicional</span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 flex flex-col items-center justify-center">
+                        <img src="C:/Users/Aprendiz/Desktop/Repositorio HTML/Imagenes/istockphoto-1481764875-612x612.jpg" alt="[Arepas tradicionales colombianas con queso]" class="rounded-lg max-h-40 object-contain shadow-sm hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=500';">
+                        <span class="text-xs font-bold text-slate-600 mt-2">Arepas Caseras</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD DESAFÍO DEL DÍA (Requisito Técnico Micro 1) -->
+            <div class="bg-orange-50 border-2 border-dashed border-sena-acento p-6 rounded-2xl shadow-sm relative">
+                <div class="absolute top-4 right-4 bg-sena-acento text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase">
+                    Reto de Hoy
+                </div>
+                <h3 class="text-xl font-bold text-sena-oscuro mb-3 flex items-center gap-2">
+                    🔥 El Desafío del Analista
+                </h3>
+                <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                    Asume el rol de <strong>Analista Líder de Requisitos</strong>. Debes procesar las quejas de Filomena (pedidos perdidos, descontrol en cocina, inventarios desastrosos anotados en libretas) y transformarlas en <strong>Requisitos de Software estructurados</strong> capaces de guiar el desarrollo de una solución digital óptima.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="goToMicro(2)" class="bg-sena-acento hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md hover:shadow-lg focus-ring text-center">
+                        Aceptar Reto & Aprender la Teoría →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: MICRO 2 (EL CONTENIDO) -->
+        <section id="micro2" class="space-y-6 hidden transition-opacity duration-300">
+            <!-- Gagné 2: Informar los objetivos -->
+            <div class="bg-sena-claro border border-sena-verde/30 p-5 rounded-2xl">
+                <h2 class="text-sm font-bold text-sena-verde uppercase tracking-wide mb-1">Competencia a Desarrollar</h2>
+                <h3 class="text-lg font-bold text-sena-oscuro">Definición técnica de requisitos bajo estándares de Ingeniería de Software (IEEE 830 / SCRUM).</h3>
+                <p class="text-xs text-slate-600 mt-1">Al finalizar esta sesión, sabrás diferenciar, redactar y validar Requisitos Funcionales (RF), No Funcionales (RNF) e Historias de Usuario (HU).</p>
+            </div>
+
+            <!-- Gagné 4 y 5: Presentar contenido y orientación interactiva (Tabs) -->
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                <!-- Pestañas Interactivas (Tabs con ARIA) -->
+                <div class="flex border-b border-slate-200 bg-slate-50" role="tablist" aria-label="Temas del Contenido">
+                    <button onclick="switchTab('tab-rf')" id="btn-tab-rf" role="tab" aria-selected="true" aria-controls="content-rf" class="flex-1 py-4 px-4 text-sm font-bold text-sena-verde border-b-2 border-sena-verde tab-transition focus-ring">
+                        1. Requisitos Funcionales (RF)
+                    </button>
+                    <button onclick="switchTab('tab-rnf')" id="btn-tab-rnf" role="tab" aria-selected="false" aria-controls="content-rnf" class="flex-1 py-4 px-4 text-sm font-bold text-slate-500 hover:text-slate-700 border-b-2 border-transparent tab-transition focus-ring">
+                        2. Requisitos No Funcionales (RNF)
+                    </button>
+                    <button onclick="switchTab('tab-hu')" id="btn-tab-hu" role="tab" aria-selected="false" aria-controls="content-hu" class="flex-1 py-4 px-4 text-sm font-bold text-slate-500 hover:text-slate-700 border-b-2 border-transparent tab-transition focus-ring">
+                        3. Historias de Usuario (HU)
+                    </button>
+                </div>
+
+                <!-- CONTENIDO TABS -->
+                <div class="p-6">
+                    <!-- Tab 1: RF -->
+                    <div id="content-rf" role="tabpanel" aria-labelledby="btn-tab-rf" class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-sena-verde/10 text-sena-verde p-2.5 rounded-lg text-xl font-bold">🛠️</span>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900">¿Qué es un Requisito Funcional?</h4>
+                                <p class="text-slate-600 text-sm mt-1">Describe directamente <strong>lo que el sistema debe hacer</strong>. Son las funciones y servicios que la plataforma proveerá a los usuarios finales.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Estructura de Redacción Estándar (SENA/IEEE)</h5>
+                            <code class="text-xs md:text-sm text-pink-600 font-mono block mb-2 bg-pink-50 p-2 rounded">"El sistema deberá permitir + [Acción ejecutable] + [Objeto/Entidad] + [Condición (opcional)]"</code>
+                            <p class="text-xs text-slate-500">Ejemplo Real (Filomena): <em>"El sistema deberá permitir registrar los platos disponibles en el menú con sus respectivos precios tradicionales." (RF-06)</em></p>
+                        </div>
+
+                        <!-- Accordion dentro de Tab para profundizar sin abrumar -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-ejemplos-rf')" class="w-full bg-slate-100 text-left p-3 text-sm font-semibold text-slate-700 flex justify-between items-center focus-ring">
+                                <span>Ver ejemplos clave de RF para "Filomena"</span>
+                                <span id="acc-icon-rf" class="transition-transform duration-200">▼</span>
+                            </button>
+                            <div id="acc-ejemplos-rf" class="hidden p-4 bg-white border-t border-slate-200 text-xs md:text-sm space-y-2">
+                                <p class="flex gap-2"><strong>RF-03:</strong> El sistema deberá permitir registrar pedidos realizados por los clientes en tiempo real.</p>
+                                <p class="flex gap-2"><strong>RF-09:</strong> El sistema deberá permitir registrar las ventas diarias automáticamente.</p>
+                                <p class="flex gap-2"><strong>RF-11:</strong> El sistema deberá permitir registrar entradas y salidas del inventario de insumos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: RNF -->
+                    <div id="content-rnf" role="tabpanel" aria-labelledby="btn-tab-rnf" class="space-y-4 hidden">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-blue-100 text-blue-600 p-2.5 rounded-lg text-xl font-bold">⚡</span>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900">¿Qué es un Requisito No Funcional?</h4>
+                                <p class="text-slate-600 text-sm mt-1">Define las <strong>restricciones, cualidades o atributos de calidad</strong> del sistema. No se enfocan en la función, sino en el <em>cómo</em> se comporta (rendimiento, seguridad, disponibilidad, usabilidad).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Clasificación Básica</h5>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+                                <div class="p-2.5 bg-white rounded border border-slate-150">
+                                    <strong class="text-blue-600 block">Usabilidad (RNF-06):</strong>
+                                    La interfaz debe ser intuitiva para personal de cocina con competencias básicas de informática.
+                                </div>
+                                <div class="p-2.5 bg-white rounded border border-slate-150">
+                                    <strong class="text-blue-600 block">Rendimiento (RNF-02):</strong>
+                                    El tiempo de procesamiento y visualización de un pedido no debe superar los 3 segundos.
+                                </div>
+                                <div class="p-2.5 bg-white rounded border border-slate-150">
+                                    <strong class="text-blue-600 block">Disponibilidad (RNF-01):</strong>
+                                    El sistema debe estar operativo el 99.9% del tiempo comercial del restaurante.
+                                </div>
+                                <div class="p-2.5 bg-white rounded border border-slate-150">
+                                    <strong class="text-blue-600 block">Seguridad (RNF-03):</strong>
+                                    Se requiere inicio de sesión obligatorio con usuario y contraseña encriptados.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: HU -->
+                    <div id="content-hu" role="tabpanel" aria-labelledby="btn-tab-hu" class="space-y-4 hidden">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-amber-100 text-amber-600 p-2.5 rounded-lg text-xl font-bold">👤</span>
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900">Historias de Usuario (HU)</h4>
+                                <p class="text-slate-600 text-sm mt-1">Son representaciones ágiles de las necesidades del usuario. Se centran en el valor de negocio de una característica tecnológica.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">Estructura Ágil (Plantilla Connextra)</h5>
+                            <div class="space-y-1 text-sm font-mono text-amber-900">
+                                <p><strong>COMO:</strong> [Rol / Tipo de Usuario]</p>
+                                <p><strong>QUIERO:</strong> [Acción / Funcionalidad deseada]</p>
+                                <p><strong>PARA:</strong> [Beneficio o Valor de negocio obtenido]</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl text-xs md:text-sm">
+                            <p class="font-semibold text-slate-700">Ejemplo de Historia de Usuario Real (HU-05 - Cocina):</p>
+                            <p class="italic text-slate-600 mt-1">"Como <strong>Cocinero</strong>, quiero <strong>visualizar los pedidos pendientes en una pantalla digital</strong>, para <strong>preparar los platos en el orden correcto y reducir los errores de comanda</strong>."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de Navegación -->
+            <div class="flex justify-between items-center pt-4">
+                <button onclick="goToMicro(1)" class="text-sena-oscuro font-bold hover:underline py-2 px-4 focus-ring">← Volver al Reto</button>
+                <button onclick="goToMicro(3)" class="bg-sena-verde hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md focus-ring">Ir a la Práctica Interactiva →</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: MICRO 3 (LA APLICACIÓN - PRÁCTICA) -->
+        <section id="micro3" class="space-y-6 hidden transition-opacity duration-300">
+            <!-- Gagné 6: Oportunidad de desempeño -->
+            <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="bg-sena-verde/10 text-sena-verde text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Taller Práctico Real</span>
+                    <span class="text-xs text-slate-500">Tiempo sugerido: 10 min</span>
+                </div>
+                <h3 class="text-xl font-bold text-sena-oscuro">Laboratorio de Requisitos: Sanando el menú de Filomena</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    El mesero de Filomena y el administrador te entregaron apuntes desordenados. Tu trabajo en este laboratorio interactivo es <strong>corregir y clasificar</strong> estos enunciados para que cumplan con la rigurosidad técnica de la ingeniería de requisitos.
+                </p>
+            </div>
+
+            <!-- HERRAMIENTA INTERACTIVA: VALIDACIÓN DE REQUISITOS (Requisito Técnico Micro 3) -->
+            <div class="bg-slate-900 text-slate-100 p-6 rounded-2xl shadow-lg space-y-6">
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded-full bg-red-500 inline-block"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-yellow-500 inline-block"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-green-500 inline-block"></span>
+                    <span class="text-xs text-slate-400 font-mono ml-2">requisitos_editor_v1.sh</span>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Ejercicio 1 -->
+                    <div class="border-b border-slate-800 pb-6 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-amber-400">Enunciado Informático 1 (Borrador de libreta):</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">Prioridad Alta</span>
+                        </div>
+                        <p class="text-xs font-mono bg-slate-950 p-3 rounded text-slate-300 border border-slate-800">
+                            "Queremos que el software guarde a los clientes rápidos para que no se nos olvide quiénes son y luego cobrarles o darles promo."
+                        </p>
+                        <label for="select-req-1" class="block text-xs font-semibold text-slate-400">¿Cómo redactarías técnicamente este requisito funcional?</label>
+                        <select id="select-req-1" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-sena-verde">
+                            <option value="">-- Selecciona la opción estructurada correctamente --</option>
+                            <option value="incorrecto1">"El sistema guardará de forma bacana a la gente que entra a Filomena."</option>
+                            <option value="correcto">"El sistema deberá permitir registrar y almacenar los datos de nuevos clientes para gestionar su historial."</option>
+                            <option value="incorrecto2">"COMO cajero QUIERO registrar clientes PARA no olvidar su rostro."</option>
+                        </select>
+                    </div>
+
+                    <!-- Ejercicio 2 -->
+                    <div class="border-b border-slate-800 pb-6 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-amber-400">Enunciado Informático 2 (Borrador de libreta):</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">Atributo de Calidad</span>
+                        </div>
+                        <p class="text-xs font-mono bg-slate-950 p-3 rounded text-slate-300 border border-slate-800">
+                            "A don José, el cocinero que lleva 20 años cocinando sancocho en estufa de leña, no le gustan las pantallas raras. El software debe ser sumamente fácil, con letras grandes y poquitos botones."
+                        </p>
+                        <label for="select-req-2" class="block text-xs font-semibold text-slate-400">¿Qué tipo de requisito representa y cuál es su redacción correcta?</label>
+                        <select id="select-req-2" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-sena-verde">
+                            <option value="">-- Selecciona la opción estructurada correctamente --</option>
+                            <option value="correcto">Requisito No Funcional de Usabilidad: "La interfaz gráfica deberá ser intuitiva y operable por usuarios con conocimientos básicos de computación."</option>
+                            <option value="incorrecto1">Requisito Funcional: "El sistema deberá tener un botón gigante de sancocho para José."</option>
+                            <option value="incorrecto2">Requisito No Funcional de Rendimiento: "El sistema deberá cargar en 2 segundos la receta de don José."</option>
+                        </select>
+                    </div>
+
+                    <!-- Ejercicio 3 -->
+                    <div class="pb-2 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-amber-400">Enunciado Informático 3 (Borrador de libreta):</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">Ágil</span>
+                        </div>
+                        <p class="text-xs font-mono bg-slate-950 p-3 rounded text-slate-300 border border-slate-800">
+                            "Yo como administrador necesito revisar por la noche qué tanto sancocho y bandejas paisas se vendieron para saber qué insumos comprar mañana temprano en la plaza."
+                        </p>
+                        <label for="select-req-3" class="block text-xs font-semibold text-slate-400">¿Cuál es la Historia de Usuario mejor estructurada?</label>
+                        <select id="select-req-3" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-sena-verde">
+                            <option value="">-- Selecciona la opción estructurada correctamente --</option>
+                            <option value="incorrecto1">"Como administrador quiero comprar comida para no quedarme sin ingredientes mañana en Filomena."</option>
+                            <option value="incorrecto2">"El sistema deberá permitir generar reportes automáticos de stock."</option>
+                            <option value="correcto">"Como Administrador, quiero generar un reporte diario de ventas de platos, para tomar decisiones eficientes sobre la compra de insumos."</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Botón de validación interactiva -->
+                <div class="pt-4 flex flex-col sm:flex-row gap-3 items-center">
+                    <button onclick="validateWorkshop()" class="w-full sm:w-auto bg-sena-verde hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md focus-ring">
+                        🛠️ Compilar y Validar Requisitos
+                    </button>
+                    <p id="workshop-feedback" class="text-sm font-semibold text-slate-300"></p>
+                </div>
+            </div>
+
+            <!-- Botones de Navegación -->
+            <div class="flex justify-between items-center pt-4">
+                <button onclick="goToMicro(2)" class="text-sena-oscuro font-bold hover:underline py-2 px-4 focus-ring">← Volver al Contenido</button>
+                <button onclick="goToMicro(4)" class="bg-sena-acento hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md focus-ring">Ir a la Evaluación Final →</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: MICRO 4 (GAMIFICACIÓN Y EVALUACIÓN) -->
+        <section id="micro4" class="space-y-6 hidden transition-opacity duration-300">
+            <!-- Cabecera de Gamificación -->
+            <div class="bg-gradient-to-r from-sena-oscuro to-emerald-950 text-white p-6 rounded-2xl shadow-md flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h3 class="text-xl font-bold">🎯 Panel de Competencia y Gamificación</h3>
+                    <p class="text-xs text-slate-300">Responde los casos reales del restaurante "Filomena" para certificar tus conocimientos en requisitos.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-black/30 px-4 py-2 rounded-xl border border-white/10">
+                    <div class="text-center">
+                        <span class="block text-xs uppercase tracking-wider text-slate-400">Puntaje</span>
+                        <span id="score-display" class="text-2xl font-black text-sena-verde">0 / 100</span>
+                    </div>
+                    <div class="h-8 w-px bg-white/20"></div>
+                    <div class="text-center">
+                        <span class="block text-xs uppercase tracking-wider text-slate-400">Progreso</span>
+                        <span id="quiz-progress-text" class="text-sm font-bold text-amber-400">Pregunta 1 de 5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gagné 7, 8 y 9: Evaluar desempeño con Retroalimentación constructiva -->
+            <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-6">
+                <!-- Barra de Progreso del Cuestionario -->
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-sena-verde h-full w-0 transition-all duration-300"></div>
+                </div>
+
+                <!-- CONTENEDOR DE LA PREGUNTA ACTIVA (Renderizada dinámicamente) -->
+                <div id="quiz-card" class="space-y-4">
+                    <!-- Se carga vía JavaScript -->
+                </div>
+
+                <!-- ALERTAS / FEEDBACK INMEDIATO -->
+                <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border text-sm font-medium transition-all duration-300">
+                    <!-- Message dinámico -->
+                </div>
+
+                <!-- Botón Acción Quiz -->
+                <div class="flex justify-end">
+                    <button id="btn-next-question" onclick="nextQuestion()" disabled class="bg-slate-300 text-slate-500 font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md focus-ring cursor-not-allowed">
+                        Comprobar Respuesta
+                    </button>
+                </div>
+            </div>
+
+            <!-- CIERRE PEDAGÓGICO / RETENCIÓN -->
+            <div class="bg-slate-100 border border-slate-200 p-6 rounded-2xl">
+                <h4 class="text-base font-bold text-slate-800 mb-2">🚀 Transferencia a tu Proyecto Integrador</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Los diagramas de casos de uso y la validación formal que vimos hoy son exactamente las herramientas que debes plasmar en tu propuesta de proyecto técnico. Asegúrate de verificar tus propios requisitos usando criterios de completitud, claridad y consistencia.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="bg-slate-900 text-slate-400 py-8 px-6 border-t border-slate-800 mt-auto text-xs" role="contentinfo">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2026 Servicio Nacional de Aprendizaje - SENA. Diseñado para fines pedagógicos e instruccionales (DUA).</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition-colors focus-ring">Guía de Accesibilidad</a>
+                <span class="text-slate-700">|</span>
+                <a href="#" class="hover:text-white transition-colors focus-ring">Técnico en Programación</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE INSIGNIA DIGITAL (Gamificación Premium - Requisito Técnico Micro 4) -->
+    <div id="badge-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-4 border-sena-verde space-y-6 transform scale-95 transition-transform duration-300">
+            <!-- Insignia Digital Técnica SVG -->
+            <div class="w-32 h-32 mx-auto drop-shadow-xl">
+                <svg class="w-full h-full" viewBox="0 0 100 100">
+                    <defs>
+                        <radialGradient id="grad-gold" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFE082"/>
+                            <stop offset="100%" stop-color="#FFB300"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- Corona exterior -->
+                    <circle cx="50" cy="50" r="46" fill="none" stroke="#39A900" stroke-width="4"/>
+                    <!-- Cuerpo central -->
+                    <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="url(#grad-gold)" stroke="#FFF" stroke-width="2"/>
+                    <!-- Estrella interna -->
+                    <path d="M50 25 L55 38 L68 38 L58 48 L62 61 L50 52 L38 61 L42 48 L32 38 L45 38 Z" fill="#FFF"/>
+                    <!-- Texto curvo descriptivo o siglas -->
+                    <text x="50" y="78" text-anchor="middle" fill="#00393F" font-size="7" font-weight="900" font-family="sans-serif">ANALISTA MASTER</text>
+                    <text x="50" y="86" text-anchor="middle" fill="#00393F" font-size="5" font-weight="700" font-family="sans-serif">SENA REQUISITOS</text>
+                </svg>
+            </div>
+            <div class="space-y-2">
+                <span class="text-xs font-bold text-sena-verde uppercase tracking-widest block">¡Certificación de Logro!</span>
+                <h4 id="modal-title" class="text-2xl font-black text-sena-oscuro">Insignia de Competencia Técnica</h4>
+                <p class="text-slate-600 text-sm">
+                    Has respondido con precisión quirúrgica todos los problemas de requisitos de "Filomena". ¡Estás listo para diseñar arquitecturas de software reales!
+                </p>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <p class="text-xs text-slate-500 font-mono">ID de Verificación: SENA-REQ-2026-FILOMENA</p>
+            </div>
+            <button onclick="closeBadgeModal()" class="w-full bg-sena-oscuro hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all focus-ring">
+                ¡Excelente, volver a la guía!
+            </button>
+        </div>
+    </div>
+
+
+    <!-- CONTROLADOR JAVASCRIPT PRINCIPAL -->
+    <script>
+        /* ==========================================
+           1. ARQUITECTURA DE DATOS Y ESTADO DEL JUEGO
+           ========================================== */
+        let score = 0;              // Variable global de aciertos / puntos
+        let currentMicro = 1;       // Rastreo de la sección activa
+        let currentQuestionIdx = 0; // Índice de pregunta activa en Quiz
+        let selectedOption = null;  // Opción seleccionada en pregunta actual
+        let answeredQuestions = 0;  // Número de preguntas resueltas
+
+        // Datos del cuestionario interactivo basado en el restaurante Filomena
+        const quizData = [
+            {
+                scenario: "El restaurante Filomena pierde los pedidos porque los meseros los anotan con mala letra en hojas recicladas. La cocina necesita recibir las comandas limpias y ordenadas.",
+                question: "¿Cuál de las siguientes propuestas representa un Requisito Funcional (RF) correcto para solucionar esto?",
+                options: [
+                    { id: "A", text: "El sistema deberá cargar la interfaz gráfica en menos de 2 segundos bajo entornos de red lentos.", status: "incorrect", feedback: "Pista: El tiempo de carga es un atributo de calidad, por lo tanto, es un Requisito No Funcional de rendimiento." },
+                    { id: "B", text: "El sistema deberá permitir al cajero o mesero registrar comandas digitales y enviarlas automáticamente a la pantalla de la cocina.", status: "correct", feedback: "¡Excelente! Describe exactamente una función crítica del sistema (RF-03)." },
+                    { id: "C", text: "El cajero de Filomena tiene que registrar pedidos por las mañanas de manera sumamente amena.", status: "incorrect", feedback: "Pista: Eso es una descripción ambigua, carece de formalidad técnica." }
+                ]
+            },
+            {
+                scenario: "La cocina de Filomena se queda recurrentemente sin plátano maduro e ingredientes claves para el Menú Ejecutivo de los miércoles.",
+                question: "¿Qué Historia de Usuario (HU) expresa mejor esta necesidad desde la perspectiva ágil del Administrador?",
+                options: [
+                    { id: "A", text: "Como Administrador, quiero consultar las existencias de ingredientes, para evitar desabastecimientos y compras de pánico a última hora.", status: "correct", feedback: "¡Perfecto! Sigue el formato (Como / Quiero / Para) aportando un valor de negocio claro." },
+                    { id: "B", text: "El sistema deberá mostrar una alerta cuando queden poquitos plátanos en la alacena física del local.", status: "incorrect", feedback: "Pista: Eso está redactado como un requerimiento de comportamiento del sistema, no como una Historia de Usuario." },
+                    { id: "C", text: "Como Cocinero, quiero cocinar un sancocho espectacular para que los comensales vuelvan contentos.", status: "incorrect", feedback: "Pista: No es una acción de software concreta ni medible." }
+                ]
+            },
+            {
+                scenario: "La conexión de internet en el restaurante no es constante y la cocina tiene temperaturas muy altas que podrían afectar los equipos de cómputo.",
+                question: "Señalando un Requisito No Funcional (RNF) de confiabilidad y adaptabilidad, ¿cuál cumple con el rigor técnico?",
+                options: [
+                    { id: "A", text: "El sistema deberá permitir exportar reportes de ventas a Microsoft Excel en un santiamén.", status: "incorrect", feedback: "Pista: 'Un santiamén' no es una unidad métrica verificable." },
+                    { id: "B", text: "El software del restaurante debe tener colores similares a la bandera de Colombia para sentirse como en casa.", status: "incorrect", feedback: "Pista: Es un requisito cosmético no crítico ni técnico." },
+                    { id: "C", text: "El sistema de base de datos local deberá sincronizar las comandas offline una vez se reestablezca la conectividad WiFi de forma transparente.", status: "correct", feedback: "¡Brillante! Esto asegura la integridad y tolerancia a fallos ante la inestabilidad de la red." }
+                ]
+            },
+            {
+                scenario: "El administrador desea agilizar el cierre financiero de cada jornada de trabajo, proceso que hoy le toma hasta 2 horas sumando cuadernos manualmente.",
+                question: "Para validar el RF: 'El sistema deberá generar reportes diarios de ventas', ¿qué criterio de validación técnica es el más difícil de cumplir si no se detalla cómo se exportará?",
+                options: [
+                    { id: "A", text: "Verificabilidad (Debe ser medible, p.ej. detallar el formato PDF y rango de hora).", status: "correct", feedback: "¡Gran análisis! Un requisito debe ser verificable mediante pruebas técnicas exactas." },
+                    { id: "B", text: "Necesidad (Saber si el negocio realmente lo requiere).", status: "incorrect", feedback: "Pista: Es obvio que el negocio lo necesita para no quebrar, el reto es medir su desarrollo técnico." },
+                    { id: "C", text: "Consistencia (Que no se contradiga con otros requisitos).", status: "incorrect", feedback: "Pista: No hay contradicciones obvias, el reto radica en la métrica de verificación técnica." }
+                ]
+            },
+            {
+                scenario: "A nivel de base de datos y seguridad de la información del negocio.",
+                question: "¿Cuál es un requisito no funcional crítico que resguarda a Filomena contra hackeos o pérdida accidental de facturas?",
+                options: [
+                    { id: "A", text: "La interfaz web del sistema debe diseñarse exclusivamente en color verde esmeralda brillante.", status: "incorrect", feedback: "Pista: El color es una preferencia visual, no una métrica de seguridad cibernética." },
+                    { id: "B", text: "El sistema deberá encriptar los datos de pago con protocolo SSL/TLS y realizar copias de seguridad incrementales automatizadas diariamente a las 11:59 PM.", status: "correct", feedback: "¡Absolutamente correcto! Define una métrica exacta de seguridad e integridad." },
+                    { id: "C", text: "El sistema de seguridad debe ser lo suficientemente fuerte como para que nadie entre sin permiso de Jessica Paola.", status: "incorrect", feedback: "Pista: Demasiado ambiguo para que un programador pueda implementarlo técnicamente." }
+                ]
+            }
+        ];
+
+        /* ==========================================
+           2. SISTEMA DE NAVEGACIÓN (SINGLE PAGE APP)
+           ========================================== */
+        function goToMicro(microNum) {
+            // Ocultar todas las secciones
+            document.getElementById('micro1').classList.add('hidden');
+            document.getElementById('micro2').classList.add('hidden');
+            document.getElementById('micro3').classList.add('hidden');
+            document.getElementById('micro4').classList.add('hidden');
+
+            // Mostrar sección seleccionada
+            document.getElementById(`micro${microNum}`).classList.remove('hidden');
+            currentMicro = microNum;
+
+            // Actualizar botones de navegación para feedback visual de progreso
+            for(let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`btn-micro${i}`);
+                const numSpan = btn.querySelector('span');
+                if (i === microNum) {
+                    btn.className = "w-full text-left md:text-center py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 bg-sena-oscuro text-white focus-ring";
+                    numSpan.className = "w-6 h-6 rounded-full bg-sena-verde text-white flex items-center justify-center text-xs";
+                } else {
+                    btn.className = "w-full text-left md:text-center py-2.5 px-3 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100 focus-ring";
+                    numSpan.className = "w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs";
+                }
+            }
+
+            // Actualizar la barra de progreso superior según el micro activo
+            const progressPct = microNum * 25;
+            const progressIndicator = document.getElementById('global-progress');
+            progressIndicator.style.width = `${progressPct}%`;
+            document.getElementById('progress-bar-container').setAttribute('aria-valuenow', progressPct);
+
+            // Si entra a evaluación, inicializar si es necesario
+            if (microNum === 4 && answeredQuestions === 0) {
+                loadQuestion();
+            }
+        }
+
+        /* ==========================================
+           3. CONTROLADORES DE INTERACTIVIDAD (TAB / ACCORDION)
+           ========================================== */
+        function switchTab(tabId) {
+            // Desactivar todos los contenidos de pestaña
+            document.getElementById('content-rf').classList.add('hidden');
+            document.getElementById('content-rnf').classList.add('hidden');
+            document.getElementById('content-hu').classList.add('hidden');
+
+            // Mostrar el contenido seleccionado
+            if (tabId === 'tab-rf') document.getElementById('content-rf').classList.remove('hidden');
+            if (tabId === 'tab-rnf') document.getElementById('content-rnf').classList.remove('hidden');
+            if (tabId === 'tab-hu') document.getElementById('content-hu').classList.remove('hidden');
+
+            // Actualizar apariencia visual de los botones de pestañas (WCAG Focus & Contrast)
+            const tabs = ['btn-tab-rf', 'btn-tab-rnf', 'btn-tab-hu'];
+            tabs.forEach(tid => {
+                const tabEl = document.getElementById(tid);
+                if (tid === `btn-${tabId}`) {
+                    tabEl.setAttribute('aria-selected', 'true');
+                    tabEl.className = "flex-1 py-4 px-4 text-sm font-bold text-sena-verde border-b-2 border-sena-verde tab-transition focus-ring";
+                } else {
+                    tabEl.setAttribute('aria-selected', 'false');
+                    tabEl.className = "flex-1 py-4 px-4 text-sm font-bold text-slate-500 hover:text-slate-700 border-b-2 border-transparent tab-transition focus-ring";
+                }
+            });
+        }
+
+        function toggleAccordion(accId) {
+            const acc = document.getElementById(accId);
+            const icon = document.getElementById('acc-icon-rf');
+            if (acc.classList.contains('hidden')) {
+                acc.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                acc.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        /* ==========================================
+           4. LAB DE APLICACIÓN - VALIDACIÓN DE REQUISITOS
+           ========================================== */
+        function validateWorkshop() {
+            const r1 = document.getElementById('select-req-1').value;
+            const r2 = document.getElementById('select-req-2').value;
+            const r3 = document.getElementById('select-req-3').value;
+            const feedbackText = document.getElementById('workshop-feedback');
+
+            if (!r1 || !r2 || !r3) {
+                feedbackText.textContent = "⚠️ Por favor, responde todos los ejercicios de validación antes de compilar.";
+                feedbackText.className = "text-sm font-semibold text-amber-500";
+                return;
+            }
+
+            if (r1 === 'correcto' && r2 === 'correcto' && r3 === 'correcto') {
+                feedbackText.textContent = "🟢 ¡Compilación exitosa! Todos los requisitos fueron corregidos con rigor técnico. ¡Sumas 25 puntos!";
+                feedbackText.className = "text-sm font-semibold text-emerald-400";
+                // Sumar puntos por práctica impecable
+                if (score < 25) {
+                    score = 25;
+                    document.getElementById('score-display').textContent = `${score} / 100`;
+                }
+            } else {
+                feedbackText.textContent = "🔴 Error de Compilación: Algunos requisitos aún presentan ambigüedades. Inténtalo de nuevo.";
+                feedbackText.className = "text-sm font-semibold text-red-400";
+            }
+        }
+
+        /* ==========================================
+           5. SISTEMA DE EVALUACIÓN DINÁMICA (GAMIFICACIÓN)
+           ========================================== */
+        function loadQuestion() {
+            const quizContainer = document.getElementById('quiz-card');
+            const data = quizData[currentQuestionIdx];
+
+            // Resetear estados intermedios
+            selectedOption = null;
+            document.getElementById('quiz-feedback-box').className = "hidden";
+            
+            // Habilitar / deshabilitar botón principal
+            const btnNext = document.getElementById('btn-next-question');
+            btnNext.textContent = "Comprobar Respuesta";
+            btnNext.disabled = true;
+            btnNext.className = "bg-slate-300 text-slate-500 font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md cursor-not-allowed";
+
+            // Actualizar información de progreso
+            document.getElementById('quiz-progress-text').textContent = `Pregunta ${currentQuestionIdx + 1} de ${quizData.length}`;
+            const progressPercent = ((currentQuestionIdx) / quizData.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            // Construir HTML de la pregunta de forma accesible con Fieldset
+            quizContainer.innerHTML = `
+                <fieldset class="space-y-4">
+                    <legend class="sr-only">Pregunta ${currentQuestionIdx + 1}</legend>
+                    <div class="bg-sena-claro border border-sena-verde/20 p-4 rounded-xl text-xs md:text-sm text-slate-700">
+                        <strong class="text-sena-oscuro block mb-1">Contexto Real:</strong>
+                        ${data.scenario}
+                    </div>
+                    <p class="text-sm md:text-base font-extrabold text-slate-900 leading-tight">${data.question}</p>
+                    <div class="space-y-2" role="radiogroup" aria-label="Opciones de respuesta">
+                        ${data.options.map((opt, index) => `
+                            <button onclick="selectOption(${index})" id="opt-btn-${index}" role="radio" aria-checked="false" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-sena-verde hover:bg-slate-50 transition-all text-xs md:text-sm flex items-start gap-3 focus-ring">
+                                <span id="opt-indicator-${index}" class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0">${opt.id}</span>
+                                <span>${opt.text}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </fieldset>
+            `;
+        }
+
+        function selectOption(idx) {
+            const data = quizData[currentQuestionIdx];
+            selectedOption = data.options[idx];
+
+            // Actualizar interfaz de botones de opción
+            data.options.forEach((opt, index) => {
+                const btn = document.getElementById(`opt-btn-${index}`);
+                const ind = document.getElementById(`opt-indicator-${index}`);
+                if (index === idx) {
+                    btn.setAttribute('aria-checked', 'true');
+                    btn.className = "w-full text-left p-4 rounded-xl border-sena-verde bg-sena-claro/50 transition-all text-xs md:text-sm flex items-start gap-3 focus-ring border-2";
+                    ind.className = "w-5 h-5 rounded-full border-2 border-sena-verde bg-sena-verde text-white flex items-center justify-center text-xs font-bold shrink-0";
+                } else {
+                    btn.setAttribute('aria-checked', 'false');
+                    btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-sena-verde hover:bg-slate-50 transition-all text-xs md:text-sm flex items-start gap-3 focus-ring";
+                    ind.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0";
+                }
+            });
+
+            // Activar botón de comprobar respuesta
+            const btnNext = document.getElementById('btn-next-question');
+            btnNext.disabled = false;
+            btnNext.className = "bg-sena-verde hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all shadow-md focus-ring cursor-pointer";
+        }
+
+        function nextQuestion() {
+            const btnNext = document.getElementById('btn-next-question');
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+
+            if (btnNext.textContent === "Comprobar Respuesta") {
+                if (selectedOption === null) return;
+
+                feedbackBox.classList.remove('hidden');
+                
+                // Evaluar respuesta
+                if (selectedOption.status === "correct") {
+                    feedbackBox.className = "p-4 rounded-xl border text-sm font-semibold bg-emerald-50 border-emerald-200 text-emerald-800";
+                    feedbackBox.textContent = selectedOption.feedback;
+                    // Añadir puntos: Cada pregunta vale 15 puntos (25 iniciales del taller + 5*15 = 100 puntos totales)
+                    score += 15;
+                    document.getElementById('score-display').textContent = `${score} / 100`;
+                } else {
+                    feedbackBox.className = "p-4 rounded-xl border text-sm font-semibold bg-red-50 border-red-200 text-red-800";
+                    feedbackBox.textContent = selectedOption.feedback;
+                }
+
+                btnNext.textContent = currentQuestionIdx < quizData.length - 1 ? "Siguiente Pregunta →" : "Finalizar Evaluación 🏆";
+            } else {
+                // Avanzar índice o terminar
+                if (currentQuestionIdx < quizData.length - 1) {
+                    currentQuestionIdx++;
+                    loadQuestion();
+                } else {
+                    // Cuestionario completo
+                    document.getElementById('quiz-progress-bar').style.width = "100%";
+                    if (score >= 100) {
+                        // Desbloqueo de insignia digital al alcanzar puntaje perfecto
+                        document.getElementById('badge-modal').classList.remove('hidden');
+                    } else {
+                        // Feedback alternativo si no obtuvo 100 puntos
+                        feedbackBox.className = "p-6 rounded-xl border text-center text-sm font-bold bg-amber-50 border-amber-200 text-amber-900";
+                        feedbackBox.innerHTML = `
+                            <p class="text-lg">🎉 ¡Cuestionario Completado con Éxito!</p>
+                            <p class="mt-2 text-xs text-slate-600">Obtuviste ${score} de 100 puntos posibles. Inténtalo nuevamente o ajusta tus respuestas del Taller para conseguir la Insignia de Competencia Técnica.</p>
+                            <button onclick="restartQuiz()" class="mt-3 bg-sena-oscuro text-white text-xs px-4 py-2 rounded-lg hover:bg-slate-800">Reiniciar Cuestionario</button>
+                        `;
+                        btnNext.classList.add('hidden');
+                    }
+                }
+            }
+        }
+
+        function restartQuiz() {
+            score = 0;
+            currentQuestionIdx = 0;
+            document.getElementById('score-display').textContent = `${score} / 100`;
+            document.getElementById('btn-next-question').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function closeBadgeModal() {
+            document.getElementById('badge-modal').classList.add('hidden');
+            restartQuiz();
+        }
+    </script>
+</body>
+</html>
